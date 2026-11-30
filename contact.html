@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — BRAINTONIC</title>
+<meta name="description" content="Get in touch with BRAINTONIC.">
+<link rel="canonical" href="https://www.braintonic.io/contact">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact — BRAINTONIC">
+<meta property="og:description" content="Get in touch with BRAINTONIC.">
+<meta property="og:url" content="https://www.braintonic.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-weight='700' font-size='20' fill='%23F7B5CD' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="hdr"><div class="wrap">
+  <a class="logo" href="./" aria-label="BRAINTONIC home"><img src="images/logo.webp" alt="BRAINTONIC"></a>
+  <nav aria-label="Main"><ul class="nav">
+    <li><a href="./">Home</a></li>
+    <li><a href="contact.html" aria-current="page">Contact</a></li>
+    <li><a class="li-icon" href="https://www.linkedin.com/company/bt-collective" aria-label="BRAINTONIC on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a></li>
+  </ul></nav>
+  <button class="burger" aria-label="Open menu" aria-expanded="false" onclick="document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',document.body.classList.contains('menu-open'))"><span></span><span></span></button>
+</div></header>
+<main id="main" class="inner">
+
+<section class="dark page-top"><div class="wrap">
+  <h2>Contact.</h2>
+  <p class="lede">Please reach out if you want to chat.</p>
+</div></section>
+<section><div class="wrap">
+  <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="3e02beab-43ef-482b-ab33-f110c5c9af83">
+    <input type="hidden" name="subject" value="New message from braintonic.io">
+    <input type="hidden" name="from_name" value="BRAINTONIC website">
+    <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+    <div><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required></div>
+    <div><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    <div><label for="org">Organization</label><input id="org" name="organization" autocomplete="organization"></div>
+    <div><label for="topic">What’s it about?</label>
+      <select id="topic" name="topic">
+        <option value="General">Just to chat</option>
+        <option value="Request reports">Request reports</option>
+        <option value="BRAINSTUDIO solutions">BRAINSTUDIO solutions</option>
+        <option value="Other">Something else</option>
+      </select></div>
+    <div><label for="message">Message *</label><textarea id="message" name="message" required></textarea></div>
+    <p class="req">* Required. We use your details only to reply — see our <a href="privacy.html">privacy policy</a>.</p>
+    <button class="btn" type="submit">Send message</button>
+    <p class="req" id="form-status" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+<script>
+  (function(){
+    try{var t=new URLSearchParams(location.search).get('topic');
+      if(t==='reports'){document.getElementById('topic').value='Request reports';}}catch(e){}
+    var f=document.getElementById('contact-form'),st=document.getElementById('form-status');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=f.querySelector('button');btn.disabled=true;st.textContent='Sending…';
+      fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d.success){location.href='thanks.html';}
+          else{st.textContent='Sorry, something went wrong. Please try again.';btn.disabled=false;}
+        })
+        .catch(function(){st.textContent='Sorry, something went wrong. Please try again.';btn.disabled=false;});
+    });
+  })();
+</script>
+
+</main>
+<footer class="site-footer"><div class="wrap">
+  <h2>Shape What’s Next.</h2>
+  <div class="foot-grid">
+    <p class="foot-meta"><strong>BRAIN<em>TONIC</em></strong><br>a HAUS of BRAIN company<br>New York &amp; Zurich</p>
+    <a class="li-icon foot-li" href="https://www.linkedin.com/company/bt-collective" aria-label="BRAINTONIC on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+    <ul class="foot-links">
+      <li><a href="./">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
+  </div>
+</div></footer>
+<script>
+(function(){var h=document.getElementById('hdr'),y=window.scrollY;
+window.addEventListener('scroll',function(){var n=window.scrollY;
+if(document.body.classList.contains('menu-open'))return;
+h.classList.toggle('hide',n>y&&n>120);y=n;},{passive:true});})();
+</script>
+</body>
+</html>
